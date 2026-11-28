@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+annotate view ZC_LM_GRWM_ITM with
+{
+  @UI.facet: [
+    { id: 'Item',   purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Item', position: 10 },
+    { id: 'Serial', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Serial Numbers', position: 20, targetElement: '_Serial' } ]
+
+  @UI.lineItem: [{ position: 10, label: 'Item' }]
+  @UI.identification: [{ position: 10 }]
+  DocItem;
+  @UI.lineItem: [{ position: 15, label: 'Delivery Item' }]
+  DeliveryItem;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  Material;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30, label: 'Description' }]
+  MaterialText;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  Plant;
+  @UI.lineItem: [{ position: 50, label: 'Receiving SLoc' }]
+  @UI.identification: [{ position: 50, label: 'Receiving SLoc' }]
+  StorageLocation;
+  @UI.identification: [{ position: 60, label: 'SLoc Description' }]
+  StorageLocationText;
+  @UI.identification: [{ position: 70 }]
+  FixedBin;
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 80 }]
+  Batch;
+  @UI.identification: [{ position: 90 }]
+  ValuationType;
+  @UI.lineItem: [{ position: 70, label: 'Stock Type' }]
+  @UI.identification: [{ position: 100, label: 'Stock Type' }]
+  StockType;
+  @UI.lineItem: [{ position: 80, label: 'Open Qty' }]
+  @UI.identification: [{ position: 110, label: 'Open Qty' }]
+  OpenQty;
+  @UI.identification: [{ position: 120, label: 'Max Qty (tolerance)' }]
+  MaxQty;
+  @UI.lineItem: [{ position: 90, label: 'Order Qty' }]
+  OrderQty;
+  @UI.lineItem: [{ position: 100, label: 'Receipt Qty' }]
+  @UI.identification: [{ position: 130, label: 'Receipt Qty' }]
+  EntryQty;
+  @UI.identification: [{ position: 140 }]
+  SerialProfile;
+  @UI.identification: [{ position: 150, label: 'Requisitioner' }]
+  Requisitioner;
+  @UI.identification: [{ position: 160, label: 'Account Assignment' }]
+  AccountAssignment;
+  @UI.identification: [{ position: 170, label: 'Putaway Storage Type' }]
+  PutawayStorageType;
+  @UI.identification: [{ position: 180, label: 'Putaway Bin' }]
+  PutawayBin;
+}

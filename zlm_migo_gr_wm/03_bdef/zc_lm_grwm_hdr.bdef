@@ -1,0 +1,41 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_LM_GRWM_HDR alias Receipt
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action LoadDocument;
+  use action Post;
+  use action StartPutaway;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+
+  use association _Item { with draft; }
+}
+
+define behavior for ZC_LM_GRWM_ITM alias Item
+use etag
+{
+  use update;
+  use delete;
+  use association _Receipt { with draft; }
+  use association _Serial { create; with draft; }
+}
+
+define behavior for ZC_LM_GRWM_SER alias Serial
+use etag
+{
+  use update;
+  use delete;
+  use association _Item { with draft; }
+  use association _Receipt { with draft; }
+}

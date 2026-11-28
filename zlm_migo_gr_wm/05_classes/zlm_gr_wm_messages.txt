@@ -1,0 +1,25 @@
+Message class ZLM_GR_WM  (SE91 / ADT: New > Message Class). Type E/W set at runtime.
+001 Document &1 is not a valid PO, STO, scheduling agreement or delivery
+002 Document &1 flagged for deletion
+003 Document &1 not yet released
+004 Document &1 is not a PO or scheduling agreement
+005 Delivery &1 does not reference a STO
+006 Document &1 has no selectable items
+007 No items for plant &1
+008 Item &1 does not specify a storage location
+009 Material &1 not valid for warehouse &2
+010 Delivery material &1 fully received
+011 Receipt quantity exceeded by &1 (over-delivery tolerance)
+012 Receipt quantity exceeds order quantity by &1, within tolerance
+013 Quantity has too many decimals for unit &1
+014 Quantity cannot be negative
+015 Storage location &1 is not valid for plant &2
+016 Serial numbers entered: &1, needed: &2
+017 Serial managed material: quantity cannot have decimals
+018 Nothing to post: enter a quantity for at least one item
+019 Document &1 is already posted
+020 Posting failed
+021 Goods receipt posted
+022 No plant or warehouse defaults found for user &1
+023 No transfer requirement found for material document &1
+024 Receipt quantity exceeds delivery quantity by &1

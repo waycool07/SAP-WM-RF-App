@@ -1,0 +1,151 @@
+managed implementation in class zbp_r_lm_grwm_hdr unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_LM_GRWM_HDR alias Receipt
+persistent table zlm_grwm_hdr
+draft table zlm_grwm_hdr_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( numbering : managed, readonly ) GrUuid;
+  field ( mandatory : create ) DocNumber;
+  field ( readonly ) DocType, Plant, Warehouse, UserStorageLocation, Status,
+                     MaterialDocument, MaterialDocumentYear, PutawayTrNumber,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( readonly : update ) DocNumber;
+
+  association _Item { internal create; with draft; }
+
+  // 9001 ENTER: reads PO/STO/SA/Delivery and builds the item list
+  action ( features : instance ) LoadDocument result [1] $self;
+  // 9004 F1 Post
+  action ( features : instance ) Post result [1] $self;
+  // 9004 "Immediate putaway?" = Yes
+  action ( features : instance ) StartPutaway result [1] $self;
+
+  determination SetUserDefaults on modify { create; }
+  validation ValidateDocNumber on save { create; field DocNumber; }
+
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare
+  {
+    validation Item~ValidateStorageLocation;
+    validation Item~ValidateQuantity;
+    validation Item~ValidateSerials;
+  }
+
+  mapping for zlm_grwm_hdr
+  {
+    GrUuid               = gr_uuid;
+    DocNumber            = doc_number;
+    DocType              = doc_type;
+    DeliveryNote         = delivery_note;
+    Plant                = plant;
+    Warehouse            = warehouse;
+    UserStorageLocation  = user_sloc;
+    Status               = status;
+    MaterialDocument     = mat_doc;
+    MaterialDocumentYear = mat_doc_year;
+    PutawayTrNumber      = putaway_tr;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+    LocalLastChangedAt   = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_LM_GRWM_ITM alias Item
+persistent table zlm_grwm_itm
+draft table zlm_grwm_itm_d
+lock dependent by _Receipt
+authorization dependent by _Receipt
+etag master LocalLastChangedAt
+{
+  update ( features : instance );
+  delete;
+
+  field ( numbering : managed, readonly ) ItemUuid;
+  field ( readonly ) GrUuid, DocItem, DeliveryItem, Material, MaterialText, Plant,
+                     StorageLocationText, FixedBin, Batch, ValuationType, StockType, Uom,
+                     OrderQty, OpenQty, MaxQty, Unlimited, OverDeliveryTolerance,
+                     SerialProfile, Requisitioner, AccountAssignment,
+                     PutawayStorageType, PutawayBin, LocalLastChangedAt;
+  field ( features : instance ) EntryQty;   // read-only for deliveries (9003: no qty entry)
+
+  association _Receipt { with draft; }
+  association _Serial { create ( features : instance ); with draft; }
+
+  determination DeriveStorageLocationData on modify { field StorageLocation; }
+  validation ValidateStorageLocation on save { create; field StorageLocation; }
+  validation ValidateQuantity on save { create; field EntryQty, StorageLocation; }
+  validation ValidateSerials on save { create; field EntryQty; }
+
+  mapping for zlm_grwm_itm
+  {
+    ItemUuid              = item_uuid;
+    GrUuid                = gr_uuid;
+    DocItem               = doc_item;
+    DeliveryItem          = deliv_item;
+    Material              = material;
+    MaterialText          = material_text;
+    Plant                 = plant;
+    StorageLocation       = stor_loc;
+    StorageLocationText   = stor_loc_text;
+    FixedBin              = fixed_bin;
+    Batch                 = batch;
+    ValuationType         = val_type;
+    StockType             = stock_type;
+    Uom                   = uom;
+    OrderQty              = order_qty;
+    OpenQty               = open_qty;
+    MaxQty                = max_qty;
+    EntryQty              = entry_qty;
+    Unlimited             = unlimited;
+    OverDeliveryTolerance = over_del_tol;
+    SerialProfile         = serial_profile;
+    Requisitioner         = requisitioner;
+    AccountAssignment     = acct_assignment;
+    PutawayStorageType    = put_stor_type;
+    PutawayBin            = put_bin;
+    LocalLastChangedAt    = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_LM_GRWM_SER alias Serial
+persistent table zlm_grwm_ser
+draft table zlm_grwm_ser_d
+lock dependent by _Receipt
+authorization dependent by _Receipt
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) SerUuid;
+  field ( readonly ) GrUuid, ItemUuid, LocalLastChangedAt;
+  field ( mandatory ) SerialNo;
+
+  association _Item { with draft; }
+  association _Receipt { with draft; }
+
+  determination SetKeys on modify { create; }
+
+  mapping for zlm_grwm_ser
+  {
+    SerUuid            = ser_uuid;
+    GrUuid             = gr_uuid;
+    ItemUuid           = item_uuid;
+    SerialNo           = serial_no;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

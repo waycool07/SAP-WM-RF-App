@@ -1,0 +1,50 @@
+"======================================================================
+" 02c METADATA EXTENSIONS (3 separate DDLX sources)
+" Screen to Fiori mapping:
+"   9001 -> header facet "Document" + action Load Document
+"   9002 -> Items table (list of PO items, ordered by DocItem)
+"   9003 -> item object page / inline edit of StorageLocation, EntryQty
+"   9004 -> Items table with EntryQty + Post button (review)
+"   9005 -> EntryQty is editable in the table (new qty replaces old)
+"======================================================================
+
+@Metadata.layer: #CORE
+annotate view ZC_LM_GRWM_HDR with
+{
+  @UI.facet: [
+    { id: 'Doc',   purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Document', position: 10 },
+    { id: 'Items', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Items', position: 20, targetElement: '_Item' } ]
+
+  @UI.lineItem: [{ position: 10 },
+                 { type: #FOR_ACTION, dataAction: 'LoadDocument', label: 'Load Document' },
+                 { type: #FOR_ACTION, dataAction: 'Post',         label: 'Post Goods Receipt' },
+                 { type: #FOR_ACTION, dataAction: 'StartPutaway', label: 'Immediate Putaway' }]
+  @UI.identification: [{ position: 10, label: 'PO / STO / SA / Delivery' },
+                       { type: #FOR_ACTION, dataAction: 'LoadDocument', label: 'Load Document', position: 5 },
+                       { type: #FOR_ACTION, dataAction: 'Post',         label: 'Post Goods Receipt', position: 6 },
+                       { type: #FOR_ACTION, dataAction: 'StartPutaway', label: 'Immediate Putaway', position: 7 }]
+  @UI.selectionField: [{ position: 10 }]
+  DocNumber;
+
+  @UI.identification: [{ position: 20, label: 'Doc Type (P/D)' }]
+  DocType;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 30, label: 'Packing Slip' }]
+  DeliveryNote;
+  @UI.identification: [{ position: 40 }]
+  Plant;
+  @UI.identification: [{ position: 50 }]
+  Warehouse;
+  @UI.identification: [{ position: 60, label: 'Default SLoc' }]
+  UserStorageLocation;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 70 }]
+  Status;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 80 }]
+  MaterialDocument;
+  @UI.identification: [{ position: 90 }]
+  MaterialDocumentYear;
+  @UI.identification: [{ position: 100, label: 'Putaway TR' }]
+  PutawayTrNumber;
+}

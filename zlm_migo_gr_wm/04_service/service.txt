@@ -1,0 +1,10 @@
+" Service definition ZUI_LM_GRWM  (ADT: New > Business Services > Service Definition)
+@EndUserText.label: 'GR WM service'
+define service ZSD_LM_GRWM {
+  expose ZC_LM_GRWM_HDR as Receipt;
+  expose ZC_LM_GRWM_ITM as ReceiptItem;
+  expose ZC_LM_GRWM_SER as ReceiptSerial;
+}
+
+" Service binding ZUI_LM_GRWM_O4  : type OData V4 - UI, service definition ZSD_LM_GRWM
+" Publish, then Preview. Create a Fiori launchpad tile for semantic object/action of your choice.
