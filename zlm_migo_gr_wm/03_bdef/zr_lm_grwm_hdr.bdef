@@ -15,11 +15,11 @@ authorization master ( global, instance )
   delete ( features : instance );
 
   field ( numbering : managed, readonly ) GrUuid;
-  field ( mandatory : create ) DocNumber;
+  field ( mandatory ) DocNumber;                 // checked on activation, not on draft creation
   field ( readonly ) DocType, Plant, Warehouse, UserStorageLocation, Status,
                      MaterialDocument, MaterialDocumentYear, PutawayTrNumber,
                      CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
-  field ( readonly : update ) DocNumber;
+  field ( features : instance ) DocNumber;       // locked once items are loaded or posted
 
   association _Item { internal create; with draft; }
 

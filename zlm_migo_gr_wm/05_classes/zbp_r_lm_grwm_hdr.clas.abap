@@ -47,13 +47,16 @@ CLASS lhc_receipt IMPLEMENTATION.
 
   METHOD get_instance_features.
     READ ENTITIES OF zr_lm_grwm_hdr IN LOCAL MODE
-      ENTITY Receipt FIELDS ( Status DocNumber ) WITH CORRESPONDING #( keys )
+      ENTITY Receipt FIELDS ( Status DocNumber DocType ) WITH CORRESPONDING #( keys )
       RESULT DATA(lt_hdr).
 
     result = VALUE #( FOR h IN lt_hdr
       LET posted = xsdbool( h-Status = 'P' )
           draft  = xsdbool( h-%is_draft = if_abap_behv=>mk-on ) IN
       ( %tky    = h-%tky
+        " DocNumber is typed once; after items are loaded (DocType set) or posted it is locked
+        %field-DocNumber = COND #( WHEN posted = abap_true OR h-DocType IS NOT INITIAL
+                                   THEN if_abap_behv=>fc-f-read_only ELSE if_abap_behv=>fc-f-unrestricted )
         %update = COND #( WHEN posted = abap_true THEN if_abap_behv=>fc-o-disabled ELSE if_abap_behv=>fc-o-enabled )
         %delete = COND #( WHEN posted = abap_true THEN if_abap_behv=>fc-o-disabled ELSE if_abap_behv=>fc-o-enabled )
         %action-LoadDocument = COND #( WHEN posted = abap_false AND h-DocNumber IS NOT INITIAL
